@@ -1,0 +1,58 @@
+[project]
+name = "qomb"
+version = "0.1.0"
+description = "Qubit-Oscillator Modes and Bits: exact lattice-theta simulation of hybrid qubit-oscillator circuits."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Ha Nguyen" }]
+keywords = [
+    "quantum-computing", "bosonic-codes", "GKP", "continuous-variable",
+    "quantum-error-correction", "tensor-networks", "circuit-qed", "simulator",
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+tn = ["quimb>=1.11", "cotengra>=0.6"]
+dev = ["pytest>=7.4", "pytest-xdist>=3.5", "ruff>=0.6"]
+
+[project.urls]
+Homepage = "https://github.com/hanoipho997/qomb"
+Issues = "https://github.com/hanoipho997/qomb/issues"
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-data]
+qomb = ["py.typed"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["qomb*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: excluded from the fast CI tier"]
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+# A deliberate, modest baseline: pyflakes, pycodestyle errors, import order,
+# pyupgrade. Deliberately NOT the kitchen sink -- the lint gate exists to keep
+# the package importable and readable, not to enforce taste.
+select = ["E", "F", "I", "UP"]
+ignore = ["E501"]  # line length is formatting, not correctness
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]  # re-exports are the point of an __init__

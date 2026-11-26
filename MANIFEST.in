@@ -1,0 +1,4 @@
+include CITATION.cff
+include CONVENTIONS.md
+include examples/hybrid_conditional_displacement.py
+recursive-include tests *.py

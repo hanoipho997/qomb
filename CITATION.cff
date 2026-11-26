@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use qomb in your research, please cite it as below."
+title: "qomb: Qubit-Oscillator Modes and Bits"
+abstract: >-
+  An exact lattice-theta simulator for hybrid qubit-oscillator circuits,
+  representing finite-energy grid states by their hidden integer lattice
+  labels instead of a truncated Fock basis.
+authors:
+  - family-names: Nguyen
+    given-names: Ha
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/hanoipho997/qomb"
+version: "0.1.0"

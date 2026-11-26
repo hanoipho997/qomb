@@ -1,0 +1,39 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fast:
+    name: fast tier (py${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix: { python: ["3.10", "3.12"] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python }}" }
+
+      # The install must succeed with NO optional extras present. This is the
+      # regression guard for the packaging bug that motivated this repository:
+      # a wheel that resolved its kernel through a sys.path shim.
+      - name: install (no extras)
+        run: pip install .
+      - name: import from a clean tree
+        run: cd /tmp && python -c "import qomb; print(qomb.__name__, 'ok')"
+
+      - name: install dev extras
+        run: pip install '.[dev]'
+      - name: fast test tier
+        run: pytest -q -m "not slow" -n auto --durations=10
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install ruff
+      - run: ruff check src tests
