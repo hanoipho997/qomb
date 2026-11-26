@@ -6,6 +6,24 @@ Gaussians with lattice-indexed amplitudes. The reference backend evaluates
 supported operations and observables in this representation, with the finite
 lattice bounds specified by the caller.
 
+## GKP state preparation
+
+![Four oscillator Wigner functions from the Bjerrum–Andersen–Rabl protocol. The top row shows three-qubit preparation of logical zero and one. The bottom row shows four-qubit preparation of logical zero and a logical superposition.](docs/figures/bjerrum_wigner.png)
+
+The four panels follow Fig. 3 of [Bjerrum, Andersen, and Rabl (2025)](https://arxiv.org/html/2410.22385v3#S2.F3).
+They show the oscillator after the ideal controlled-displacement circuit
+and after tracing out the qubits. The position-grid calculation uses Eq. (24),
+and its reduced state was checked against qomb's hybrid-circuit backend.
+All panels share a color scale, with negative Wigner values in blue.
+
+To regenerate the figure after installing qomb, run
+[the plotting example](examples/bjerrum_wigner.py) with Matplotlib installed.
+
+```sh
+python -m pip install matplotlib
+python examples/bjerrum_wigner.py
+```
+
 ## Install from source
 
 Requires Python 3.10 or later.

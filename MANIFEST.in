@@ -1,4 +1,6 @@
 include CITATION.cff
 include CONVENTIONS.md
+include docs/figures/bjerrum_wigner.png
+include examples/bjerrum_wigner.py
 include examples/hybrid_conditional_displacement.py
 recursive-include tests *.py
